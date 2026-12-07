@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="App Icon">
+<g clip-path="url(#clip0_0_27)">
+<rect id="Bg" width="64" height="64" fill="#FF462D"/>
+<g id="shape">
+<path d="M35.0081 22L27.6979 22.6396L21.7113 32.1188L22.1462 23.1253L15.5251 23.7045L10 38.8846L14.9261 38.4535L18.3206 29.1271L17.7348 38.2078L21.9057 37.8429L27.9519 28.2858L24.5579 37.6108L29.4839 37.1799L35.0081 22Z" fill="white"/>
+<path d="M54 25.115L46.6897 25.7546L40.703 35.2338L41.1379 26.2403L34.5169 26.8195L28.9917 41.9996L33.9178 41.5685L37.3123 32.242L36.7265 41.3228L40.8974 40.9579L46.9436 31.4008L43.5496 40.7258L48.4758 40.2949L54 25.115Z" fill="white"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_27">
+<rect width="64" height="64" rx="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
