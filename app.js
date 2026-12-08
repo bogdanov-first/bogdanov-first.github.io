@@ -198,6 +198,7 @@ document.addEventListener('click',event=>{
  if(!link)return;
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
  if(new URL(link.href,location.href).pathname!=='/driver-app.html')return;
+ if(matchMedia('(max-width: 700px)').matches)return;
  event.preventDefault();
  if(caseOverlay)return;
  history.pushState({portfolioCase:true},'',link.getAttribute('href'));
