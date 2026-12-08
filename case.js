@@ -4,7 +4,10 @@ if(embedded)page.classList.add('embedded');
 const scroller=document.querySelector('.case-content');
 const story=document.querySelector('.case-story');
 page.dataset.casePhase='ready';
-scroller.addEventListener('scroll',()=>{page.dataset.caseScrolled=String(scroller.scrollTop>50);},{passive:true});
+const usesPageScroll=()=>matchMedia('(max-width: 700px)').matches;
+function updateScrolledState(){page.dataset.caseScrolled=String((usesPageScroll()?window.scrollY:scroller.scrollTop)>50);}
+scroller.addEventListener('scroll',updateScrolledState,{passive:true});
+window.addEventListener('scroll',updateScrolledState,{passive:true});
 
 const tocLinks=[...document.querySelectorAll('.case-toc a')];
 const tocTargets=tocLinks.map(link=>document.querySelector(link.getAttribute('href')));
@@ -30,11 +33,12 @@ document.addEventListener('click',event=>{
 },true);
 function updateToc(){
  let active=0;
- const top=scroller.getBoundingClientRect().top+120;
+ const top=(usesPageScroll()?0:scroller.getBoundingClientRect().top)+120;
  tocTargets.forEach((target,index)=>{if(target&&target.getBoundingClientRect().top<=top)active=index;});
  tocLinks.forEach((link,index)=>{if(index===active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');});
 }
 scroller.addEventListener('scroll',updateToc,{passive:true});
+window.addEventListener('scroll',updateToc,{passive:true});
 updateToc();
 tocLinks.forEach(link=>link.addEventListener('click',event=>{
  const target=document.querySelector(link.getAttribute('href'));
