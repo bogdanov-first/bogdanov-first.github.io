@@ -122,7 +122,13 @@ toggles.forEach((button,i)=>button.addEventListener('click',()=>{const key=i===0
 document.getElementById('identity').addEventListener('click',()=>{if(!switching)intro();});
 
 updateBubbleWidths();
-intro();
+const returningToWorks=(()=>{try{const value=sessionStorage.getItem('portfolio-return-to-works');sessionStorage.removeItem('portfolio-return-to-works');return value==='1';}catch{return false;}})();
+if(returningToWorks){
+ const role=document.querySelector('.identity-bubble span');
+ role.style.visibility='visible';role.setAttribute('aria-hidden','false');
+ shell.dataset.phase='ready';shell.dataset.switching='false';shell.dataset.mobileIntro='false';shell.dataset.introStep='done';
+ selectSection('works');
+}else intro();
 // The section, including its initial whitespace and sticky label, owns the scroll.
 ['works','about'].forEach(key=>{const content=document.getElementById(key+'-content');content.removeAttribute('tabindex');const section=content.closest('.bubble-section');section.tabIndex=0;section.setAttribute('aria-label',key==='works'?'Избранные работы':'Обо мне');});
 
@@ -198,7 +204,7 @@ document.addEventListener('click',event=>{
  if(!link)return;
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
  if(new URL(link.href,location.href).pathname!=='/driver-app.html')return;
- if(matchMedia('(max-width: 700px)').matches)return;
+ if(matchMedia('(max-width: 700px)').matches){try{sessionStorage.setItem('portfolio-return-to-works','1');}catch{}return;}
  event.preventDefault();
  if(caseOverlay)return;
  history.pushState({portfolioCase:true},'',link.getAttribute('href'));
@@ -207,7 +213,7 @@ document.addEventListener('click',event=>{
 window.addEventListener('message',event=>{if(event.origin===location.origin&&event.data?.type==='portfolio-case-close')requestCaseClose();});
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&caseOverlay)requestCaseClose();});
 window.addEventListener('popstate',()=>{if(location.pathname==='/driver-app.html')openCaseOverlay();else closeCaseOverlay();});
-window.addEventListener('pageshow',event=>{if(event.persisted&&location.pathname!=='/driver-app.html')closeCaseOverlay();});
+window.addEventListener('pageshow',event=>{if(event.persisted&&location.pathname!=='/driver-app.html'){try{sessionStorage.removeItem('portfolio-return-to-works');}catch{}closeCaseOverlay();}});
 
 // Keep the two mobile labels below the full-height identity, even at 24 px.
 const mobileLabels=new ResizeObserver(()=>{

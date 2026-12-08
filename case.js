@@ -49,10 +49,15 @@ tocLinks.forEach(link=>link.addEventListener('click',event=>{
 }));
 function closeCase(){
  if(embedded)window.parent.postMessage({type:'portfolio-case-close'},location.origin);
- else location.assign('/');
+ else if(matchMedia('(max-width: 700px)').matches){
+  try{sessionStorage.setItem('portfolio-return-to-works','1');}catch{}
+  let fromPortfolio=false;
+  try{const previous=new URL(document.referrer);fromPortfolio=previous.origin===location.origin&&previous.pathname==='/';}catch{}
+  if(fromPortfolio&&history.length>1)history.back();else location.assign('/');
+ }else location.assign('/');
 }
 document.querySelector('.case-backdrop')?.addEventListener('click',closeCase);
-document.querySelector('.case-close')?.addEventListener('click',event=>{if(embedded){event.preventDefault();closeCase();}});
+document.querySelector('.case-close')?.addEventListener('click',event=>{if(embedded||matchMedia('(max-width: 700px)').matches){event.preventDefault();closeCase();}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(menuToggle?.getAttribute('aria-expanded')==='true'){setMenuOpen(false);menuToggle.focus();}else closeCase();}});
 
 if(embedded&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
