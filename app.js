@@ -158,16 +158,16 @@ let caseOverlay=null;
 let caseAnimating=false;
 const caseMotionReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const caseMotionEase='cubic-bezier(.22,.7,.2,1)';
-function openCaseOverlay(){
+function openCaseOverlay(path=location.pathname){
  if(caseOverlay)return;
  caseOverlay=document.createElement('div');
  caseOverlay.className='portfolio-case-overlay';
  caseOverlay.setAttribute('role','dialog');
  caseOverlay.setAttribute('aria-modal','true');
- caseOverlay.setAttribute('aria-label','Кейс DriverApp');
+ caseOverlay.setAttribute('aria-label',path==='/driver-app.html'?'Кейс DriverApp':'Кейс TMS');
  const frame=document.createElement('iframe');
- frame.title='Кейс DriverApp';
- frame.src='/driver-app.html?embedded=1';
+ frame.title=path==='/driver-app.html'?'Кейс DriverApp':'Кейс TMS';
+ frame.src=path+'?embedded=1';
  caseOverlay.append(frame);
  document.body.append(caseOverlay);
  document.body.classList.add('portfolio-case-open');
@@ -203,17 +203,18 @@ document.addEventListener('click',event=>{
  const link=event.target.closest?.('[data-case-link]');
  if(!link)return;
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- if(new URL(link.href,location.href).pathname!=='/driver-app.html')return;
+ const path=new URL(link.href,location.href).pathname;
+ if(path!=='/driver-app.html'&&path!=='/tms-experiment.html')return;
  if(matchMedia('(max-width: 700px)').matches){try{sessionStorage.setItem('portfolio-return-to-works','1');}catch{}return;}
  event.preventDefault();
  if(caseOverlay)return;
  history.pushState({portfolioCase:true},'',link.getAttribute('href'));
- openCaseOverlay();
+ openCaseOverlay(path);
 },true);
 window.addEventListener('message',event=>{if(event.origin===location.origin&&event.data?.type==='portfolio-case-close')requestCaseClose();});
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&caseOverlay)requestCaseClose();});
-window.addEventListener('popstate',()=>{if(location.pathname==='/driver-app.html')openCaseOverlay();else closeCaseOverlay();});
-window.addEventListener('pageshow',event=>{if(event.persisted&&location.pathname!=='/driver-app.html'){try{sessionStorage.removeItem('portfolio-return-to-works');}catch{}closeCaseOverlay();}});
+window.addEventListener('popstate',()=>{if(location.pathname==='/driver-app.html'||location.pathname==='/tms-experiment.html')openCaseOverlay(location.pathname);else closeCaseOverlay();});
+window.addEventListener('pageshow',event=>{if(event.persisted&&location.pathname!=='/driver-app.html'&&location.pathname!=='/tms-experiment.html'){try{sessionStorage.removeItem('portfolio-return-to-works');}catch{}closeCaseOverlay();}});
 
 // Keep the two mobile labels below the full-height identity, even at 24 px.
 const mobileLabels=new ResizeObserver(()=>{
