@@ -106,16 +106,30 @@ async function switchSection(name){
  if(old!=='none'){
   const outgoing=document.getElementById(old+'-content');
   await returnSectionToStart(outgoing.closest('.bubble-section'),reduced);
-  await outgoing.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(35px)'}],{duration:reduced?0:500,easing:'cubic-bezier(.44,-.11,.29,.98)',fill:'forwards'}).finished;
+  const exitFrames=[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(35px)'}];
+  const exitOptions={duration:reduced?0:500,easing:'cubic-bezier(.44,-.11,.29,.98)',fill:'forwards'};
+  const exitAnimations=[outgoing.animate(exitFrames,exitOptions)];
+  if(old==='about')exitAnimations.push(document.querySelector('.about-contact').animate(exitFrames,exitOptions));
+  await Promise.all(exitAnimations.map(animation=>animation.finished));
  }
  shell.dataset.switching='true';shell.dataset.phase='ready';
  selectSection(name);
  document.querySelectorAll('.bubble-content').forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
+ const aboutContact=document.querySelector('.about-contact');
+ aboutContact.getAnimations().forEach(animation=>animation.cancel());
+ if(name==='about')aboutContact.style.opacity='0';
  document.querySelectorAll('.bubble-section').forEach(c=>c.scrollTop=0);
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  await Promise.all((mobileMedia.matches?mobileNav:shell).getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{})));
  shell.dataset.switching='false';
- if(name!=='none')await document.getElementById(name+'-content').animate([{opacity:0,transform:'translateY(35px)'},{opacity:1,transform:'translateY(0)'}],{duration:reduced?0:500,easing:'cubic-bezier(.44,-.11,.29,.98)'}).finished;
+ if(name!=='none'){
+  const enterFrames=[{opacity:0,transform:'translateY(35px)'},{opacity:1,transform:'translateY(0)'}];
+  const enterOptions={duration:reduced?0:500,easing:'cubic-bezier(.44,-.11,.29,.98)'};
+  const enterAnimations=[document.getElementById(name+'-content').animate(enterFrames,enterOptions)];
+  if(name==='about')enterAnimations.push(aboutContact.animate(enterFrames,enterOptions));
+  await Promise.all(enterAnimations.map(animation=>animation.finished));
+  aboutContact.style.opacity='';
+ }
  toggles.forEach(b=>b.disabled=b.getAttribute('aria-expanded')==='true');shell.dataset.sectionTransition='false';switching=false;
 }
 toggles.forEach((button,i)=>button.addEventListener('click',()=>{const key=i===0?'works':'about';switchSection(key);}));
