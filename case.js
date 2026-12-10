@@ -78,12 +78,15 @@ for(const figure of document.querySelectorAll('.case-video')){
   button.disabled=true;button.textContent='Загружаю видео…';status.textContent='';
   try{
    if(!loaded){
-    const response=await fetch(matchMedia('(max-width: 700px)').matches?video.dataset.mobileSrc:video.dataset.src,{credentials:'same-origin'});
-    if(!response.ok)throw new Error('Video response '+response.status);
-    const blob=await response.blob();
-    if(!blob.type.startsWith('video/'))throw new Error('Unexpected video response');
-    const url=URL.createObjectURL(blob);mediaUrls.add(url);
-    video.src=url;video.controls=true;video.muted=true;loaded=true;
+    if(video.dataset.src){
+     const response=await fetch(matchMedia('(max-width: 700px)').matches?video.dataset.mobileSrc:video.dataset.src,{credentials:'same-origin'});
+     if(!response.ok)throw new Error('Video response '+response.status);
+     const blob=await response.blob();
+     if(!blob.type.startsWith('video/'))throw new Error('Unexpected video response');
+     const url=URL.createObjectURL(blob);mediaUrls.add(url);
+     video.src=url;video.muted=true;
+    }
+    video.controls=true;loaded=true;
    }
    await video.play();button.hidden=true;
   }catch(error){
