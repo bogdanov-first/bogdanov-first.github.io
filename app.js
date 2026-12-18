@@ -171,7 +171,7 @@ function updateBubbleWidths(){
 window.addEventListener('resize',updateBubbleWidths);
 document.fonts.ready.then(updateBubbleWidths);
 
-const caseTitles=new Map([['/driver-app.html','Кейс DriverApp'],['/tms-experiment.html','Кейс TMS'],['/sbs.html','Кейс Security Blockchain System']]);
+const caseTitles=new Map([['/driver-app.html','Кейс DriverApp'],['/tms-experiment.html','Кейс TMS'],['/sbs.html','Кейс Security Blockchain System'],['/presentations.html','Презентации']]);
 let caseOverlay=null;
 let caseAnimating=false;
 const caseMotionReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

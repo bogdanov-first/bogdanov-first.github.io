@@ -35,6 +35,12 @@ function updateToc(){
  let active=0;
  const top=(usesPageScroll()?0:scroller.getBoundingClientRect().top)+120;
  tocTargets.forEach((target,index)=>{if(target&&target.getBoundingClientRect().top<=top)active=index;});
+ // The final presentation may be shorter than the viewport and cannot reach the usual marker.
+ if(page.classList.contains('presentations-page')){
+  const surface=usesPageScroll()?document.scrollingElement:scroller;
+  const last=tocTargets.at(-1);
+  if(surface&&last&&surface.scrollTop>0&&surface.scrollHeight-surface.clientHeight-surface.scrollTop<=2)active=tocTargets.length-1;
+ }
  tocLinks.forEach((link,index)=>{if(index===active)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');});
 }
 scroller.addEventListener('scroll',updateToc,{passive:true});
